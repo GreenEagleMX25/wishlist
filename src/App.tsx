@@ -6,7 +6,7 @@ import { ImageModal } from './components/ImageModal';
 import { SnowEffect } from './components/SnowEffect';
 import { giftList } from './data/gifts';
 import { GiftOption } from './types';
-import { Filter, Sparkles } from 'lucide-react';
+import { Filter } from 'lucide-react';
 import { AmazonIconOnly, MercadoLibreHandshakeIcon } from './components/StoreLogos';
 
 export const App: React.FC = () => {
@@ -43,8 +43,8 @@ export const App: React.FC = () => {
             <button
               onClick={() => setSelectedStore('all')}
               className={`px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${selectedStore === 'all'
-                  ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
             >
               Todas ({giftList.length})
@@ -52,8 +52,8 @@ export const App: React.FC = () => {
             <button
               onClick={() => setSelectedStore('Amazon')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${selectedStore === 'Amazon'
-                  ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
             >
               <AmazonIconOnly className="w-3.5 h-3.5" />
@@ -62,8 +62,8 @@ export const App: React.FC = () => {
             <button
               onClick={() => setSelectedStore('Mercado Libre')}
               className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${selectedStore === 'Mercado Libre'
-                  ? 'bg-yellow-400 text-slate-950 font-semibold shadow-md shadow-yellow-500/30'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                ? 'bg-yellow-400 text-slate-950 font-semibold shadow-md shadow-yellow-500/30'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
             >
               <MercadoLibreHandshakeIcon className="w-4 h-3" />
