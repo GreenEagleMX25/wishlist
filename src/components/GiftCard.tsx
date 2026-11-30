@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Copy, Check, Sparkles, ZoomIn } from 'lucide-react';
+import { ExternalLink, Copy, Check, Sparkles, ZoomIn, Store } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { GiftOption } from '../types';
 import { AmazonIconOnly, MercadoLibreHandshakeIcon } from './StoreLogos';
@@ -28,6 +28,7 @@ export const GiftCard: React.FC<GiftCardProps> = ({ gift, onPreviewImage }) => {
   };
 
   const isAmazon = gift.store === 'Amazon';
+  const isMercadoLibre = gift.store === 'Mercado Libre';
 
   return (
     <div className="group relative bg-slate-900/80 backdrop-blur-md border border-slate-800 rounded-3xl overflow-hidden hover:border-slate-700 hover:shadow-2xl hover:shadow-red-950/20 transition-all duration-300 flex flex-col">
@@ -48,10 +49,15 @@ export const GiftCard: React.FC<GiftCardProps> = ({ gift, onPreviewImage }) => {
             <AmazonIconOnly className="w-4 h-4 text-white" />
             <span className="tracking-tight font-semibold">Amazon</span>
           </span>
-        ) : (
+        ) : isMercadoLibre ? (
           <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-[#FFE600] text-[#2D3277] border border-yellow-300 shadow-lg shadow-yellow-500/20 backdrop-blur-md">
             <MercadoLibreHandshakeIcon className="w-5 h-3.5" />
             <span className="tracking-tight font-bold">Mercado Libre</span>
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-blue-950/90 text-blue-100 border border-blue-700/80 shadow-lg shadow-black/30 backdrop-blur-md">
+            <Store className="w-3.5 h-3.5 text-blue-300" />
+            <span className="tracking-tight font-semibold">{gift.store}</span>
           </span>
         )}
       </div>
@@ -128,13 +134,17 @@ export const GiftCard: React.FC<GiftCardProps> = ({ gift, onPreviewImage }) => {
               rel="noopener noreferrer"
               className={`col-span-4 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium text-sm transition-all duration-200 active:scale-[0.98] shadow-lg ${isAmazon
                 ? 'bg-gradient-to-r from-mist-950 to-gray-900 hover:from-mist-700 hover:to-gray-850 text-white shadow-mist-950/20'
-                : 'bg-gradient-to-r from-yellow-400 to-amber-400 hover:from-yellow-300 hover:to-amber-300 text-slate-950 font-bold shadow-yellow-500/20'
+                : isMercadoLibre
+                  ? 'bg-gradient-to-r from-yellow-400 to-amber-400 hover:from-yellow-300 hover:to-amber-300 text-slate-950 font-bold shadow-yellow-500/20'
+                  : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-600/20'
                 }`}
             >
               {isAmazon ? (
                 <AmazonIconOnly className="w-4 h-4 text-white" />
-              ) : (
+              ) : isMercadoLibre ? (
                 <MercadoLibreHandshakeIcon className="w-5 h-3.5" />
+              ) : (
+                <Store className="w-4 h-4 text-white" />
               )}
               <span>Ver en {gift.store}</span>
               <ExternalLink className="w-4 h-4 opacity-80" />

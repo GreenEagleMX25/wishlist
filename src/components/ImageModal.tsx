@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, ExternalLink } from 'lucide-react';
+import { X, ExternalLink, Store } from 'lucide-react';
 import { GiftOption } from '../types';
 import { AmazonIconOnly, MercadoLibreHandshakeIcon } from './StoreLogos';
 
@@ -53,10 +53,15 @@ export const ImageModal: React.FC<ImageModalProps> = ({ gift, onClose }) => {
                     <AmazonIconOnly className="w-3.5 h-3.5 text-white" />
                     <span>Amazon</span>
                   </span>
-                ) : (
+                ) : gift.store === 'Mercado Libre' ? (
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFE600] text-[#2D3277] border border-yellow-300">
                     <MercadoLibreHandshakeIcon className="w-4 h-3" />
                     <span>Mercado Libre</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-950 text-blue-100 border border-blue-700">
+                    <Store className="w-3.5 h-3.5 text-blue-300" />
+                    <span>{gift.store}</span>
                   </span>
                 )}
                 <span className="text-xs text-slate-400">{gift.category}</span>
